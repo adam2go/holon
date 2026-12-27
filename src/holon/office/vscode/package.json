@@ -1,0 +1,46 @@
+{
+  "name": "holon-office",
+  "publisher": "holon",
+  "displayName": "%name%",
+  "description": "%about%",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "l10n": "./l10n",
+  "repository": { "type": "git", "url": "https://github.com/adam2go/holon.git", "directory": "src/holon/office/vscode" },
+  "activationEvents": ["onStartupFinished", "onWebviewPanel:holonOffice"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "commands": [
+      { "command": "holonOffice.open", "title": "%open%", "category": "Holon", "icon": "$(organization)" },
+      { "command": "holonOffice.browser", "title": "%browser%", "category": "Holon" },
+      { "command": "holonOffice.hand", "title": "%hand%", "category": "Holon" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "holonOffice.hand", "when": "editorHasSelection && resourceScheme == file", "group": "1_modification@9" }
+      ]
+    },
+    "keybindings": [{ "command": "holonOffice.open", "key": "ctrl+alt+o", "mac": "cmd+alt+o" }],
+    "configuration": {
+      "title": "%name%",
+      "properties": {
+        "holonOffice.command": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%command%"
+        },
+        "holonOffice.notify": {
+          "type": "boolean",
+          "default": true,
+          "description": "%notify%"
+        }
+      }
+    }
+  }
+}

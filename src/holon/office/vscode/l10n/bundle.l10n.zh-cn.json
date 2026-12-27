@@ -1,0 +1,15 @@
+{
+  "Cannot find the holon command. Search for holonOffice.command in the settings and enter where it is.": "没找到 holon 命令。可以在设置里搜 holonOffice.command，填上它的位置。",
+  "The office did not open. Run `holon doctor` in a terminal to see why.": "办公室没能开门。在终端里运行 `holon doctor` 看看原因。",
+  "Office": "办公室",
+  "Opening the office…": "办公室正在开门…",
+  "Select some code or text first.": "先选中一段代码或文字。",
+  "{0}, line {1}:": "{0} 第 {1} 行：",
+  "{0}, lines {1}–{2}:": "{0} 第 {1}–{2} 行：",
+  "The office is closed. Click to open it.": "办公室没开门，点一下开门",
+  "{0} working": "{0} 个在忙",
+  "Everyone is resting": "都歇着",
+  "Office, {0} working, {1} waiting for you": "办公室，{0} 个在忙，{1} 件事等你",
+  "Have a look": "去看看",
+  "Holon Office": "Holon 办公室"
+}

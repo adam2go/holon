@@ -1,0 +1,30 @@
+# The vendors change their installers without telling us. This runs the real ones on clean machines.
+name: Vendor installers
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ${{ matrix.agent }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        agent: [claude, codex, agy]
+    steps:
+      - uses: actions/checkout@v4
+      - run: HOLON_SOURCE="$PWD" sh install.sh
+      - name: Install the agent, then connect a project to it
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          holon setup ${{ matrix.agent }} < /dev/null
+          mkdir -p "$RUNNER_TEMP/shop" && cd "$RUNNER_TEMP/shop" && git init -q
+          holon init -y --agents ${{ matrix.agent }}
+          holon doctor | tee doctor.txt || true
+          grep -q "connected to the ledger" doctor.txt

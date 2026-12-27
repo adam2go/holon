@@ -1,0 +1,16 @@
+{
+  "name": "holon-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The office page. `npm run build` writes to src/holon/office/static, which ships with the Python package, so users need no Node.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "format": "prettier --write src build.mjs",
+    "check": "prettier --check src build.mjs"
+  },
+  "prettier": { "printWidth": 150, "singleQuote": true },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2", "prettier": "^3.6.0" }
+}

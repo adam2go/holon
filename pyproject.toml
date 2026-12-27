@@ -1,0 +1,48 @@
+[project]
+name = "holon-os"
+version = "0.1.0"
+description = "A shared ledger for your coding agents, and an office to watch them work in."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "adam2go" }]
+requires-python = ">=3.10"
+keywords = ["ai-agents", "claude-code", "codex", "antigravity", "mcp", "agents-md", "developer-tools"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["mcp>=1.12,<2", "starlette>=0.40,<2", "uvicorn>=0.30,<1"]
+
+[project.urls]
+Homepage = "https://github.com/adam2go/holon"
+Issues = "https://github.com/adam2go/holon/issues"
+
+[project.scripts]
+holon = "holon.cli:main"
+
+[dependency-groups]
+dev = ["ruff>=0.8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/holon"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 240
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = ["E701", "E702", "E731", "B008", "UP045"]

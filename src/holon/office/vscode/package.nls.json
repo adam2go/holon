@@ -1,0 +1,9 @@
+{
+  "name": "Holon Office",
+  "about": "Open the office inside the editor: see what every coding agent is doing, talk to them, and decide what waits for you.",
+  "open": "Open the office",
+  "browser": "Open the office in the browser",
+  "hand": "Hand the selection to someone in the office",
+  "command": "Where the `holon` command is. Leave empty to find it automatically.",
+  "notify": "Notify once in the editor when someone in this project waits for you."
+}
