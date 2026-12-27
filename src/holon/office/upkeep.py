@@ -134,9 +134,10 @@ class Upkeep:
                     x["login"] = catalog.signed_in(a["kind"], b)
                 if x["login"] is False:
                     x.update(ok=False, error=tr("Not signed in yet."))
+                self._save(k, x)  # before it counts as idle, so nobody sees the old result in between
             finally:
                 self.busy.pop(k, None)
-            self._save(k, x)
+                self.publish()
 
     def _check(self, k: str, log: str) -> None:
         """After an install, sign-in or update: keep what it printed, then check, without looking idle in between."""

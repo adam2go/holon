@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -470,7 +471,10 @@ class RunTest(Base):
     def test_process(self):
         env = {**os.environ, "HOLON_OFFICE_HOME": str(self.home), "HOME": str(self.user)}
         run = lambda *a: subprocess.run([sys.executable, "-m", "holon", "office", *a], env=env, capture_output=True, text=True, timeout=30)  # noqa: E731
-        p = subprocess.Popen([sys.executable, "-m", "holon", "office", "--no-open", "--port", "4390"], env=env, stdout=subprocess.PIPE, text=True)
+        with socket.socket() as s:  # any free port, so two test runs do not meet
+            s.bind(("127.0.0.1", 0))
+            free = str(s.getsockname()[1])
+        p = subprocess.Popen([sys.executable, "-m", "holon", "office", "--no-open", "--port", free], env=env, stdout=subprocess.PIPE, text=True)
         self.addCleanup(lambda: (p.kill(), p.wait(), p.stdout.close()) if p.poll() is None else p.stdout.close())
         self.until(lambda: server.running(self.home), 15)
         port = server.running(self.home)["port"]
