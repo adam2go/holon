@@ -62,3 +62,21 @@ jobs:
           holon status
           holon remove -y
           test -d .holon && test ! -e AGENTS.md
+
+  install-windows:
+    name: Install on a clean windows-latest
+    runs-on: windows-latest
+    timeout-minutes: 10
+    continue-on-error: true   # experimental
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $env:HOLON_SOURCE = "$PWD"
+          ./install.ps1
+          $env:PATH = "$HOME\.local\bin;$env:PATH"
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\shop" | Set-Location
+          git init -q
+          holon init -y --agents agy
+          holon goal --title "Coupons at checkout"
+          holon status

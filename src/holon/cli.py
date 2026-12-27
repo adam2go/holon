@@ -79,6 +79,9 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    for s in (sys.stdout, sys.stderr):  # Windows pipes default to an old character set and would crash on "→"
+        if sys.platform == "win32" and hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8", errors="replace")
     if "mcp" not in (argv or sys.argv[1:])[:3]:  # agents start this one often, so keep it quick
         _language()
     args = parser().parse_args(argv)

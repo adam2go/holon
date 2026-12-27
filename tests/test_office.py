@@ -373,6 +373,7 @@ class ServerTest(Base):
         self.assertEqual(get("a.md").json()["text"], "hello ••••")
         for bad in (".env", "../out.txt", "none"):
             self.assertEqual(get(bad).status_code, 400, bad)
+        self.assertTrue(server.SECRETS.search("C:\\shop\\.env.local"))
         self.assertEqual(get("a.md", str(self.tmp)).status_code, 400)
         self.assertEqual(self.post("say", project=str(self.tmp), family="claude", text="hi").status_code, 400)
         self.assertEqual(self.c.get("/api/image", params={"path": str(self.proj / "a.md")}).status_code, 400)

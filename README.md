@@ -106,7 +106,7 @@ The office runs on your computer, for you only. It drives the programs you are a
 
 **How is this different from a memory tool?** Memory tools remember what agents said. Holon keeps apart what you decided and what an agent noted, and only the first is binding.
 
-**Is it ready?** It is young: version 0.1. macOS is where it is used every day, Linux is covered by the automated tests, Windows is experimental.
+**Is it ready?** It is young: version 0.1. macOS is where it is used every day, and Linux is covered by the automated tests. Windows is experimental: much of it has not been tried there yet, and help is welcome.
 
 ## Commands
 

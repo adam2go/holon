@@ -100,7 +100,7 @@ irm https://raw.githubusercontent.com/adam2go/holon/main/install.ps1 | iex
 
 **和记忆类工具有什么不同？** 记忆工具记的是 Agent 说过什么。Holon 把"你定的"和"Agent 记的"分开，只有前者算数。
 
-**能放心用了吗？** 还很新，0.1 版。macOS 上每天在用，Linux 有自动测试，Windows 是实验性的。
+**能放心用了吗？** 还很新，0.1 版。macOS 上每天在用，Linux 有自动测试。Windows 是实验性的：还有不少地方没人试过，欢迎帮忙。
 
 ## 命令
 

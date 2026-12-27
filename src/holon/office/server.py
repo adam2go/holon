@@ -52,7 +52,7 @@ log = logging.getLogger("holon.office")
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; "
        "manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'self' vscode-webview: vscode-file:")
 IMAGES = {b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"GIF8": ".gif", b"RIFF": ".webp"}
-SECRETS = re.compile(r"(^|/)(\.env[^/]*|\.netrc|\.npmrc|id_[a-z0-9]+|[^/]*\.(pem|key|p12|pfx|keychain))$", re.I)
+SECRETS = re.compile(r"(^|[/\\])(\.env[^/\\]*|\.netrc|\.npmrc|id_[a-z0-9]+|[^/]*\.(pem|key|p12|pfx|keychain))$", re.I)
 
 
 def text_or_none(q: dict, k: str) -> str | None:
